@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neighbour Signals</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="kicker">Smart Housing / Community Mapping Tool</p>
+          <h1>Neighbour Signals</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="export-json" title="Export session as JSON" aria-label="Export session as JSON">
+            <span aria-hidden="true">⇩</span>
+            <span>JSON</span>
+          </button>
+          <button class="icon-button" id="export-csv" title="Export session as CSV" aria-label="Export session as CSV">
+            <span aria-hidden="true">⇩</span>
+            <span>CSV</span>
+          </button>
+          <button class="icon-button ghost" id="reset-session" title="Reset session" aria-label="Reset session">
+            <span aria-hidden="true">↺</span>
+            <span>Reset</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel library-panel" aria-label="Card library">
+          <div class="panel-head">
+            <div>
+              <h2>Cards</h2>
+              <p>Select a card, then place it on the map or timeline.</p>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Card categories">
+            <button class="tab active" data-category="moment" role="tab" aria-selected="true">Moments</button>
+            <button class="tab" data-category="feeling" role="tab" aria-selected="false">Feelings</button>
+            <button class="tab" data-category="support" role="tab" aria-selected="false">Support</button>
+            <button class="tab" data-category="boundary" role="tab" aria-selected="false">Boundary</button>
+          </div>
+
+          <div class="selected-card" id="selected-card">
+            <span class="empty-dot"></span>
+            <span>No card selected</span>
+          </div>
+
+          <div class="card-grid" id="card-grid"></div>
+        </section>
+
+        <section class="panel map-panel" aria-label="Community connection map">
+          <div class="panel-head map-head">
+            <div>
+              <h2>Community Connection Map</h2>
+              <p>Place story cards where they belong in the person’s community ecosystem.</p>
+            </div>
+            <div class="view-toggle" aria-label="View mode">
+              <button class="active" data-view="map">Map</button>
+              <button data-view="timeline">Timeline</button>
+            </div>
+          </div>
+
+          <div class="map-view active" id="map-view">
+            <div class="map-stage" id="map-stage" aria-label="Interactive community map">
+              <div class="ring ring-1"></div>
+              <div class="ring ring-2"></div>
+              <div class="ring ring-3"></div>
+              <button class="map-node home-node" data-node="home" aria-label="Home node">
+                <span class="node-icon">⌂</span>
+                <span>Home</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="timeline-view" id="timeline-view">
+            <div class="timeline-columns" id="timeline-columns"></div>
+          </div>
+        </section>
+
+        <aside class="panel evidence-panel" aria-label="Evidence output">
+          <div class="panel-head">
+            <div>
+              <h2>Evidence</h2>
+              <p>Live patterns from the current session.</p>
+            </div>
+          </div>
+
+          <div class="participant-box">
+            <label for="participant-id">Participant</label>
+            <input id="participant-id" type="text" value="P01" />
+          </div>
+
+          <div class="sticker-bank" aria-label="Sticker bank">
+            <button class="sticker-control active" data-sticker="frequent" title="Frequent">
+              <span class="sticker frequent"></span>
+              <span>Frequent</span>
+            </button>
+            <button class="sticker-control" data-sticker="important" title="Important">
+              <span class="sticker important"></span>
+              <span>Important</span>
+            </button>
+            <button class="sticker-control" data-sticker="technology" title="Technology can help">
+              <span class="sticker technology"></span>
+              <span>Technology</span>
+            </button>
+            <button class="sticker-control" data-sticker="community" title="Community can help">
+              <span class="sticker community"></span>
+              <span>Community</span>
+            </button>
+            <button class="sticker-control" data-sticker="private" title="Private boundary">
+              <span class="sticker private"></span>
+              <span>Private</span>
+            </button>
+          </div>
+
+          <div class="insights" id="insights"></div>
+
+          <div class="session-list">
+            <div class="session-list-head">
+              <h3>Placed Stories</h3>
+              <span id="story-count">0</span>
+            </div>
+            <div id="story-list"></div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <template id="node-template">
+      <button class="map-node">
+        <span class="node-icon"></span>
+        <span class="node-label"></span>
+        <span class="node-count"></span>
+      </button>
+    </template>
+
+    <template id="story-template">
+      <article class="story-chip">
+        <div>
+          <strong></strong>
+          <span></span>
+        </div>
+        <button title="Remove story" aria-label="Remove story">×</button>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
